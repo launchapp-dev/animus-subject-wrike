@@ -1,0 +1,81 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-wrike"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Wrike tasks subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-wrike"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "subject/create",
+  "subject/update",
+  "subject/status",
+  "wrike.task/list",
+  "wrike.task/get",
+  "wrike.task/schema",
+  "wrike.task/create",
+  "wrike.task/update",
+  "wrike.task/status",
+  "health/check",
+]
+subject_kinds = ["wrike.task"]
+
+[[env]]
+key = "WRIKE_ACCESS_TOKEN"
+description = "Wrike OAuth access token or personal access token. WRIKE_TOKEN is accepted as an alias."
+required = true
+sensitive = true
+
+[[env]]
+key = "WRIKE_BASE_URL"
+description = "Wrike API base URL. Defaults to 'https://www.wrike.com/api/v4'."
+required = false
+
+[[env]]
+key = "WRIKE_FOLDER_ID"
+description = "Folder/project id used for scoped list calls and required for create calls unless custom.folder_id is provided."
+required = false
+
+[[env]]
+key = "WRIKE_SPACE_ID"
+description = "Optional space id used for scoped list calls when WRIKE_FOLDER_ID is not set."
+required = false
+
+[[env]]
+key = "WRIKE_QUERY"
+description = "Optional title contains filter applied to list calls."
+required = false
+
+[[env]]
+key = "WRIKE_READY_CUSTOM_STATUS_ID"
+description = "Optional custom status id mapped to Animus ready."
+required = false
+
+[[env]]
+key = "WRIKE_IN_PROGRESS_CUSTOM_STATUS_ID"
+description = "Optional custom status id mapped to Animus in-progress."
+required = false
+
+[[env]]
+key = "WRIKE_BLOCKED_CUSTOM_STATUS_ID"
+description = "Optional custom status id mapped to Animus blocked."
+required = false
+
+[[env]]
+key = "WRIKE_DONE_CUSTOM_STATUS_ID"
+description = "Optional custom status id mapped to Animus done."
+required = false
+
+[[env]]
+key = "WRIKE_CANCELLED_CUSTOM_STATUS_ID"
+description = "Optional custom status id mapped to Animus cancelled."
+required = false
